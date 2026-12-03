@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#FAF6EE"/>
+  <circle cx="200" cy="200" r="140" fill="#E2F3E7" opacity="0.75"/>
+  <!-- Woven Sage Collar Loop -->
+  <ellipse cx="200" cy="188" rx="92" ry="62" fill="none" stroke="#439A64" stroke-width="26"/>
+  <ellipse cx="200" cy="188" rx="92" ry="62" fill="none" stroke="#68B984" stroke-width="18" stroke-dasharray="10 6"/>
+  <!-- Gold Buckle -->
+  <rect x="184" y="114" width="32" height="24" rx="6" fill="none" stroke="#D4A03D" stroke-width="6"/>
+  <!-- D-Ring -->
+  <circle cx="200" cy="252" r="11" fill="none" stroke="#D4A03D" stroke-width="5"/>
+  <!-- Brass Heart ID Tag -->
+  <path d="M200 298 C200 298 174 282 174 266 C174 257 182 252 190 252 C195 252 198 255 200 258 C202 255 205 252 210 252 C218 252 226 257 226 266 C226 282 200 298 200 298 Z" fill="#E9B84A" stroke="#C79228" stroke-width="2.5"/>
+  <!-- Matching Leash Coil -->
+  <path d="M266 244 C312 248 326 294 282 316 C248 334 150 330 116 312" stroke="#52B788" stroke-width="12" stroke-linecap="round" fill="none"/>
+</svg>

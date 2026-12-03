@@ -1,0 +1,434 @@
+{
+  "owners": [
+    {
+      "ownerCode": "OWN-1008",
+      "ownerName": "Sathya",
+      "email": "sathya@gmail.com",
+      "phoneNumber": "9876543210",
+      "address": "4th street, cuddalore.",
+      "status": "Active",
+      "id": "owner-1796208001923"
+    },
+    {
+      "ownerCode": "OWN-101",
+      "ownerName": "SWATHI",
+      "email": "swathi@gmail.com",
+      "phoneNumber": "7886544567",
+      "address": "cuddalore",
+      "status": "Active",
+      "id": "owner-1796205756799"
+    },
+    {
+      "id": "owner-1",
+      "ownerCode": "OWN-1001",
+      "ownerName": "Sophia Bennett",
+      "email": "sophia.bennett@example.com",
+      "phoneNumber": "+1 (555) 234-8910",
+      "address": "412 Willow Creek Lane, Portland, OR",
+      "status": "Active"
+    },
+    {
+      "id": "owner-2",
+      "ownerCode": "OWN-1002",
+      "ownerName": "Liam Carter",
+      "email": "liam.carter@example.com",
+      "phoneNumber": "+1 (555) 391-4421",
+      "address": "89 Maplewood Avenue, Seattle, WA",
+      "status": "Active"
+    },
+    {
+      "id": "owner-3",
+      "ownerCode": "OWN-1003",
+      "ownerName": "Aria Patel",
+      "email": "aria.patel@example.com",
+      "phoneNumber": "+1 (555) 748-1129",
+      "address": "1507 Meadowbrook Dr, Austin, TX",
+      "status": "Active"
+    },
+    {
+      "id": "owner-4",
+      "ownerCode": "OWN-1004",
+      "ownerName": "Noah Alvarez",
+      "email": "noah.alvarez@example.com",
+      "phoneNumber": "+1 (555) 602-7745",
+      "address": "234 Oakridge Terrace, Denver, CO",
+      "status": "Inactive"
+    }
+  ],
+  "pets": [
+    {
+      "petId": "PET-201",
+      "petName": "kurka",
+      "petType": "Dog",
+      "breed": "others",
+      "age": "1",
+      "gender": "Male",
+      "weight": "10",
+      "petPhoto": "/images/pet-dog-golden.jpg",
+      "ownerId": "owner-1796205756799",
+      "id": "pet-1796205861136"
+    },
+    {
+      "id": "pet-1",
+      "ownerId": "owner-1",
+      "petId": "PET-2001",
+      "petName": "Sunny",
+      "petType": "Dog",
+      "breed": "Golden Retriever",
+      "age": "3 years",
+      "gender": "Male",
+      "weight": "29 kg",
+      "petPhoto": "/images/pet-dog-golden.jpg"
+    },
+    {
+      "id": "pet-2",
+      "ownerId": "owner-1",
+      "petId": "PET-2002",
+      "petName": "Mochi",
+      "petType": "Cat",
+      "breed": "Orange Tabby",
+      "age": "2 years",
+      "gender": "Female",
+      "weight": "4.3 kg",
+      "petPhoto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-2nXXXSmkQHJhY1AXV0qvw32Vbm6KRlLYYiP_4ACIqA&s=10"
+    },
+    {
+      "id": "pet-3",
+      "ownerId": "owner-2",
+      "petId": "PET-2003",
+      "petName": "Kiwi",
+      "petType": "Bird",
+      "breed": "Budgerigar",
+      "age": "1 year",
+      "gender": "Female",
+      "weight": "0.04 kg",
+      "petPhoto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa6UhZnHrvmcdqrV3Q39g4uHDN-X7oJVWZt_JDkxmCPw&s=10"
+    },
+    {
+      "id": "pet-4",
+      "ownerId": "owner-3",
+      "petId": "PET-2004",
+      "petName": "Biscuit",
+      "petType": "Dog",
+      "breed": "Miniature Poodle",
+      "age": "4 years",
+      "gender": "Male",
+      "weight": "7.5 kg",
+      "petPhoto": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQBBAMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAADAAECBAYFBwj/xAA4EAACAQMDAgUBBAkEAwAAAAABAgADBBEFEiExUQYTIkFhcQcUgZEVIyQyUmKhsdFCweHwMzRy/8QAGQEAAwEBAQAAAAAAAAAAAAAAAAECAwQF/8QAIBEAAwEAAgIDAQEAAAAAAAAAAAECEQMhEjEEE0Eicf/aAAwDAQACEQMRAD8A8i6xwmZNFzLC05yusArhIRUhxSi2YkugGUQgkIiZIBN0gXg2aDLQUgH8yFpeoyohyZctxzLU9gXKVHpDfdpO3HAlrbNBo5tS3xKlWlidasBKNVcxF4c505haVH3xCeXls+0t06YCiAmiqKWBGanL5p+2DmCdMSaZBQdOIFxLrrK1QCRoiq0hmEcQe2aIZJOsOgzBossU1mdAOBxIPwIYjiBqdJKEBZsQZqRVDK5JmsyMMasgz5g44BMrMAfdCKcyATiSVcQYgo6RRCNIAJRGZcRRiUqRxLSvxItDDECQYRjUEgz5kJMBGRbpFnMfEsAJBkCDLOzMY041QAU4YS7QOJWK4kkYiPyA69GqABzLQrLjrOKtQ95NamTjMfkNHRq1BzzD6VpF5rFyKFnTJ/ic9F+sv+HPC1zqtL7zct91s/aoRy/0E9BFex8M6H+yURsUcNjlj3kVypHTx8NUt/DF3P2e6vQuKa0fLrUmHqq7sBfrO7p3gawpIPvlxVuKvutP0r9O8v6Nr1TUl3FuG9sdJ061yaDLs4Yc/WYvmbOqfjSuymPDWhUdqHS1z3Zm5/rA3nhXQ39Dad5WR+9TqMp/vNpo1a31CitSoql0znM4ut3ii/KJjCjGJd9TukQpq/FyYPUvs+80btDug3ejccH8GEBrf2cXFvYLX06v96rqualMrjP/AMza3N1USiWpDHHOJwtH8R1qWq/dqoJpOeC3PMynkZVfF4/w8jrUnpuyVEZXUkMpGCDBBZ7L4m0TR9cugbtRQu2X9XXpcbvr3nm2reGdS0u5q06ttUqU6fPnIp2kd8zeeRUjj5eCo/w5CCGWC6R92IznCs3EA5iLyGcwwAbjiBKSzjMiUlqgABIVKcntxJjAg6GR8sRimIQsAIJ3krWIbiKBL8xS/AA6jEluiMExizRhN8cPAZhE5j8UAZOYdBmCpiHSZsCYWMy8SYiYcSRFZ4LdzDVJXPWWkUgivNl9nlpQr3Vete0KdWjSXdmoucH2xMSs0vg7Ufud3VtmJ2XCYA7MORFa6N+LFa03Ot6n59OlStmFOlnBVBgKPwnM8V32NHpueFIAUZxn2EpUbOrdXTB6uLdT0B6wfi2qKlbTLRhlWqLkDjgTBQv09B11hpfDSU7LT6e7HmOMnHzL93VY0y65GJArpdjYU6ty9Lzducu3CD2nNstdt6lStRqbTkcEAj+hmVTWakWqnc003hG6c+ahPqAP5TmVarvqlcglgGOY2gVKtWtc1LYEAUH5H9JyqeqpZ2lw1b1P/qzKp04SFPirbO3UvqQU06p25GOZh7upTtPFNIJtVavQ49+s0GjeI7IKg1TAFUegVaeFP0JnG8cvaUq1teae48rerDDdO4jmXLykQ6TWo6Ws3D0q9Fz0BDqR89Z1LPUze0qlq5HlMnpJH7pnPuqYvNMp8844Pacj742k2NxUrPvZU9I+TwP7ykhU83fRiL7CXVVAqja5Hp6ZlYkyZ9ROSCesjtnSeS3rI8xwJILCKkQhlXiOQIQAAQbsBJAG/EA9TElVcSo7zWZGFNWQZ8wWcxws0xIBiYpLZFDUBfY8QJkyZGZoBlENTWQWGpwoAyLCiQUxF5kAUGItxAGpFvhgh35ldhzCs2ZDrLkZECHpMyMrocMpyCPYwarzCKsbZWv8Nd4buXur1G3jysZqpn9w46/Qw2pWjaleWN4AfKqV2VT/ACjH/MzOnXS2hquafmGpSKAF+Ofc956DpdtWuvCVrX2/+s5IOB/sJhU+2jrjm3JZR1/w1TqWQNtVqfeaTZZy53DsRz/aVNB0euj0xdtVq1KnCF852/jzNbTxVoUq7ohYryGHE7fhDT1uK1bVbpRgN5dIYwBjqYuKqpeBtamf7Ze8MaO1rb1M09uUKzI+K/D7W+53p4Qnlse09EfXLKnuQ113J1A5kKtWx1y1ajlXBGOD0nU+JePXtHNPM1etdM8OtvCeNTWrVy9PghmIII+mJ0/EGjW1XTqj0aK0gB6QB1x7zTeS1pcVLKqdopsVAb3HeVtWpj9TQp5bf7CcXJdVXZ1qJmev05WnLVoWFO2qKWNagWosffuPqD/cTBatcs9Q2yvuVGzUb+Jv8Dp9Z694g0+ta+EabWtJXq27bzlQQP8AveeKVGDE7uG3HIHebTx+PbOPm5vKfEgBiPiLMiWxLOUnH3ACAapIGrHgFlqglarU5g2qwLvmOZGNUeAZonMF7zdIA6cywi5lamcSzTaRQE9sUfeIpAEojI5jMZQyYPMKhlYNCI0loRa3SJeMOYzCRgDF4weMRGjSAmGzJrzBCFTrHgBUWGVZGkIcLJKSGRM9c7ffAntfgWwYeFg9QAo+do2kZH4nM818I29KrfKLhPMQnGM/5nu9siU7SlSo0wqKgAXsJrE6g9dmJubNRciiajJRz6CvH4TUWYp2+jU6G442ESrq1onqO30/HWcu6u6xsjb2xXeOhckTKEuOtN6t3OM8p8V6vf6drVxQt6zrS38K4Jxn3z79Zv8A7LLs1rA17gua7Mcu2Ru+QO3+ZntQ0S/u6xasluHJ5ZkLf7zs6DZ3mlsrtUoU6PvnP9pouWSWtNZrtvbVrw1a7N+4AMd4DTbFatVazUzxwmfYSvVv6V/WQorOR8YGZotPT9WoxM1Cq9LfI1OF6nb06lq1vV/cddrfOZ8/eO/Do0LUqyrUeoCxIJX2P9J9Crx1nmH2wMaQUmkh8xOHLlSMfHSdDSw5meP7uIN2jE/Jx2gnaZ4LCLvB74zGDzLSGELSJMYR8QAgRIlYbEfbHogI4k1eOV4kSIewJ74oLEUPFAWt8ZmkAYjmLCiQMPSldZYpSWhYXEEcrGpmSJmQsYFxxBwrwbS0PBCTQwYkhGCRapNLSsCJz6ZMsU3Mlos1/gNalfxBQt1qMqscsFOMgfM90GAAB0HSeE/ZvUCeK7Qk4BDdfpPdCdycTTj9CZWv6YZDM3Wt1aowM79eqRkMDKD27O29B1k3OlS8OJWp1KedhJHt8SkbapVfdUJZvmampZZQDGDKr2LDpmQ+MtMBplBUZSV5mktsKoInKtqHlLlyAZfttzkfwzSFhFdnSpndMJ9sdk9fQqdSipY03549puqbBJxvElSnWpi3qAMG5Il3WRoonyrD5jYkcfME3M0vjPRP0RqrhAfJq+un8fEzpUzOWmtCo8XhXYSGIcpG2S9JwEJICS2SQWGgILJASQEUTE0QYCCYCFYwRPMELCOIoopQBxTMkKTdpoV0v4hV0r+WYfcijNCkwPSFRGHtNIukfEIukfEX3IZn0Vu0ntPaaJdI+JNdH+DIfLIzMGmx9o3lN2mr/Q2faONE+Ifagwyfkt2i8pu01w0T+USY0T4j+5DMitJu0KlNh7TVfoP4kv0LiS+ZBovs5ob/ABJSd84pKWntY27AUfH4zzTwfp4trm4YnaRTIBm602gy0f2i8Dg9B2mvHyJlOdnS6WBB34PyOZFNqnCuPpKVWqtGrtpuTn2lW7rjduHDfE0bJSO83/h3kSoavUnAX5gbPUibdVcZIEpXdUnczgjniN0PC6KtNn6l/pLVKqucZx8Ccmg3o9JlyxroH2suT7kxLsTOn5qUU3N0+ZnNbuKdx+0UuqenrNDc2VG+oYJdD/K2Jl9R05LK2uFpVDuxnBOc4mfP5YbfHU6ZDx3Zi+0Va6ruqUGyMdp5uaBPtPY9NdSxWqoameqtOb4k8K26fttioWk/7yD2Mxjk8V2ac8b2jyw2zdj+UibZux/Kbf8AQ3xInRx2lfejjMQbZux/KN93btNsdG+JA6QB7Q+9AY3yW7SDUW7GbNtJ+IJtJHaH3IZjGpP2MEaL9jNm2kjtBnSh2lLmQGP8luxjTX/oodo8f3oDVpp47CGTTx2EuriGpgdp5zphhSXTx2EMLAdhLyYz0hRE6YYUFsB2EILBewl5QO0mAJDpjKQsFx0EcWC9hL64x0i3AQdMCkLBR7CSFivYS6GBiJi8mBSNkkibNewl7MiSIeQhaRYGpWZUGMjmaKhomzDPWZj/AA4HEqeHWBuKgx6ivE0tNcier8WE4TH5tLxM7dWYt9zcZnPFLz6nxNBqVEsAJmDei11RrRjyV3LN6SGjp+WtIDjiRuKaVKUVG4Wq5SpjaRx9ZTqVytQqDwDI1DHpOKT7SfynasKIqAOQJjrm9ZNQtxkYZwp/GbvS6RWmc8y4IouJSRek4nii2H3GpWTGVXB+k7lQY6Tj+IK6UtJuWqAAFeAZXJOyHG8ow9qdqFz7CdqxqLdaeyPyDM3537OVTJL8ACaXRNMuGtxxtXE8zG+kelTXj2ctrNQxHHWN90XHQS3WGyo1POSDIbh0xOZtp4ea83oqmzXsJE2i9hLRb1Y7yDHPMXkBUa1XsIJ7VewlloN2xwY0xFN7Vewgjar2EtOfaCqHacS/IAH3VewihMxR6AYOxOR0EsU6yhdzfSU0ZF4VSy8Zz/WPvUsRn0DjHf8A7xMwOglTcd3aGFSc9a+QpTgn+ktMu3cj+pRjDD55xAZYFZsEdpKlV3Jk9cynlwxUnAHsR/SSotU27iCGC5xjgzMC/wCaNxycD2+ki7kDpKruX2MQFCnB+RiELMGLMoK5GMdRF0BbS7RUAcck8SDVldnHPpHWUirGuADt2k/I+JM02a3dqfD5wcnI+sN0AzXKBCxb6RluCQn83SDewdgxP/iIGM9QZNkq06S01IXOPz65/wCIT77Ds7+h2tzb3dOtXQojggZPX3mqRwFzPP8AQ7i8TVLda7syeoAFsjHea2tfqgYv6TSqAHHOQVz+POfynrfG5eOePETnZYvucnsMzx3XdTav4sqtQOfJXZg/HJnojao6K71OTUIJ98dRt/ID8ifeefNoD3NS5qBsVKjcN+PMXL8mfQ+0WqXiNSg2ElgpPHP4xrTXkviz0yD2+cdY1DRWtKdWhtLFqZ8yrsHrJ9+vt29856yOlaEtpvZdoYqBtGSoIyA3fJ9/rMn8hYGspXWqGpXtwg9bVQqfLAj+nIntFgDToIrEZwMzym00lUa1phARbtuVgcEnduI/72E3unakvn3O+r6FbFMNwQMDH15LfkJpw/JlvsH2aElHJ2/6eDMd9otXZpdKkr4apUHHwJa03VDTuLg1m9bEZXON4yenY4OB3Cj3nC1et+lHoNUbPl4ZCOcdeMY6jOD9JfL8qXAT/LOdozWlGshqAuAMlv4T2m1ttYtadCkxICumVH5f5mLSz2VqlVfUjMNwzjPyZNAy1kJJcbdu/PScc/Jc9YVVuvZ2b2z+831ydOemwRlyrVOTu6EfWcquKtnU2XaFX9wesFTR6bLlqhIGC4OCR/tHrFqn6xnNXcSCHJyswtqu87JXoh94zWVhkKoxmJrja4zzvOPoZWq0XY4B2hsYMdSKfodSzD/Ufb6SFow1Sp6Nzd8dZWuaxNElRkhgOOf+/wDEmyNsLFzyclT79pWKVcEUgOmW9vrNEAXhxhj6uCPmBqVPTUXrjqe0ZVOVzjaQBntgSCNVRixIYnr29/8AMYBadQU1wyls8gjtFIoDjmpyeuAT/vFAZaonFVBgYMjTpKGUDOMRRRMB6YG0H33YnUbK03QHK5HWKKC9Dkr/AL1TB6H2h25tiO2MRopH4wBD1Pz7LxChm3O2eQOsUUgkLbHctXIHSTtlCouP9XWNFBDLtz6U2jpxK59j8RRSmN+xkJznod3WErVHJcljlic/MUUlNoEJCfTnnd1i8tVcgDGYoo0BHJ4+kmqguTgerr8xRSgRBkVWJAx7wfvnJiiiYiJXD8E8QB4LY4wYopDEyYPoMD0IA7x4oxjk/rFHsYO6OKZxxg5iilADHT8IF2O4dIoox/g6cjcesH0zj3EeKWhAum6Vu8UUEIgHI46x4opIH//Z"
+    },
+    {
+      "id": "pet-5",
+      "ownerId": "owner-4",
+      "petId": "PET-2005",
+      "petName": "Clover",
+      "petType": "Rabbit",
+      "breed": "Holland Lop",
+      "age": "1.5 years",
+      "gender": "Female",
+      "weight": "1.8 kg",
+      "petPhoto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNvRwIqEeUAKOHArDsRrBaQUP23YBRZ0vpXXLth7Xygw&s=10"
+    }
+  ],
+  "serviceCategories": [
+    {
+      "id": "cat-1",
+      "categoryName": "Pet Grooming",
+      "description": "Full coat trim, nail clipping, ear cleaning, and gentle styling.",
+      "basePrice": 55,
+      "duration": "60 mins",
+      "status": "Active"
+    },
+    {
+      "id": "cat-2",
+      "categoryName": "Veterinary Consultation",
+      "description": "Comprehensive physical checkup, vitals review, and wellness advice.",
+      "basePrice": 75,
+      "duration": "30 mins",
+      "status": "Active"
+    },
+    {
+      "id": "cat-3",
+      "categoryName": "Vaccination",
+      "description": "Scheduled core & lifestyle immunizations with digital record update.",
+      "basePrice": 45,
+      "duration": "20 mins",
+      "status": "Active"
+    },
+    {
+      "id": "cat-4",
+      "categoryName": "Pet Boarding",
+      "description": "Cozy climate-controlled stay with supervised playtime and meals.",
+      "basePrice": 65,
+      "duration": "24 hours",
+      "status": "Active"
+    },
+    {
+      "id": "cat-5",
+      "categoryName": "Pet Training",
+      "description": "Positive-reinforcement obedience and socialization sessions.",
+      "basePrice": 60,
+      "duration": "45 mins",
+      "status": "Active"
+    },
+    {
+      "id": "cat-6",
+      "categoryName": "Pet Bathing",
+      "description": "Warm botanical oatmeal wash, blow-dry, and coat conditioning.",
+      "basePrice": 35,
+      "duration": "40 mins",
+      "status": "Active"
+    }
+  ],
+  "bookings": [
+    {
+      "bookingId": "BK-3006",
+      "ownerId": "owner-1796205756799",
+      "petId": "pet-1796205861136",
+      "serviceCategoryId": "cat-1",
+      "bookingDate": "2026-12-02",
+      "bookingTime": "10:00",
+      "serviceProvider": "Maya Lin (Senior Groomer)",
+      "bookingStatus": "Pending",
+      "notes": "sdfdfdgdgd",
+      "id": "book-1796208559581"
+    },
+    {
+      "bookingId": "BK-301",
+      "ownerId": "owner-1796205756799",
+      "petId": "pet-1796205861136",
+      "serviceCategoryId": "cat-1",
+      "bookingDate": "2026-12-02",
+      "bookingTime": "10:00",
+      "serviceProvider": "Maya Lin (Senior Groomer)",
+      "bookingStatus": "Confirmed",
+      "notes": "",
+      "id": "book-1796205957087"
+    },
+    {
+      "bookingId": "BK-308",
+      "ownerId": "owner-1",
+      "petId": "pet-1",
+      "serviceCategoryId": "cat-1",
+      "bookingDate": "2026-12-02",
+      "bookingTime": "10:00",
+      "serviceProvider": "Maya Lin (Senior Groomer)",
+      "bookingStatus": "Pending",
+      "notes": "",
+      "id": "book-1796203819674"
+    },
+    {
+      "bookingId": "BK-3005",
+      "ownerId": "owner-1",
+      "petId": "pet-1",
+      "serviceCategoryId": "cat-1",
+      "bookingDate": "2026-12-02",
+      "bookingTime": "10:00",
+      "serviceProvider": "Maya Lin (Senior Groomer)",
+      "bookingStatus": "Pending",
+      "notes": "",
+      "id": "book-1796203793852"
+    },
+    {
+      "id": "book-1",
+      "ownerId": "owner-1",
+      "petId": "pet-1",
+      "serviceCategoryId": "cat-1",
+      "bookingId": "BK-3001",
+      "bookingDate": "2026-12-04",
+      "bookingTime": "10:30",
+      "serviceProvider": "Maya Lin (Senior Groomer)",
+      "bookingStatus": "Confirmed",
+      "notes": "Sensitive paws — please use gentle clippers."
+    },
+    {
+      "id": "book-2",
+      "ownerId": "owner-2",
+      "petId": "pet-3",
+      "serviceCategoryId": "cat-2",
+      "bookingId": "BK-3002",
+      "bookingDate": "2026-12-05",
+      "bookingTime": "14:00",
+      "serviceProvider": "Dr. Elena Vance (Veterinarian)",
+      "bookingStatus": "Pending",
+      "notes": "Annual beak and wing wellness check."
+    },
+    {
+      "id": "book-3",
+      "ownerId": "owner-3",
+      "petId": "pet-4",
+      "serviceCategoryId": "cat-6",
+      "bookingId": "BK-3003",
+      "bookingDate": "2026-12-06",
+      "bookingTime": "11:15",
+      "serviceProvider": "Samira Patel (Pet Care Technician)",
+      "bookingStatus": "Pending",
+      "notes": "Hypoallergenic oatmeal wash requested."
+    },
+    {
+      "id": "book-4",
+      "ownerId": "owner-1",
+      "petId": "pet-2",
+      "serviceCategoryId": "cat-3",
+      "bookingId": "BK-3004",
+      "bookingDate": "2026-11-28",
+      "bookingTime": "09:30",
+      "serviceProvider": "Dr. Marcus Bennett (Veterinarian)",
+      "bookingStatus": "Completed",
+      "notes": "FVRCP annual booster completed."
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "productName": "MeadowHarvest Organic Kibble",
+      "productImage": "/images/prod-food.jpg",
+      "productCategory": "Pet Food",
+      "price": 38.5,
+      "stockAvailability": 23,
+      "productDescription": "Wholesome grain-balanced salmon & sweet potato recipe enriched with omega-3s for glossy coats."
+    },
+    {
+      "id": "prod-2",
+      "productName": "Mint & Cotton Rope Bone Toy",
+      "productImage": "/images/prod-toy.jpg",
+      "productCategory": "Toys",
+      "price": 14.99,
+      "stockAvailability": 18,
+      "productDescription": "Durable braided organic cotton tug rope with a soft plush squeaker bone for active play."
+    },
+    {
+      "id": "prod-3",
+      "productName": "Botanical Oatmeal & Aloe Shampoo",
+      "productImage": "/images/prod-shampoo.jpg",
+      "productCategory": "Shampoo",
+      "price": 19,
+      "stockAvailability": 4,
+      "productDescription": "Soap-free, pH-balanced colloidal oatmeal and aloe vera shampoo that soothes dry skin."
+    },
+    {
+      "id": "prod-4",
+      "productName": "Chamomile Paw Cleansing Bar Soap",
+      "productImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3-fYQPP9_v5ZtY_MYRjlhfi1zwAYJM_UYvH8q7m4lVA&s=10",
+      "productCategory": "Soap",
+      "price": 11.5,
+      "stockAvailability": 3,
+      "productDescription": "Hand-poured chamomile and shea butter cleansing bar formulated for muddy paws and gentle baths."
+    },
+    {
+      "id": "prod-5",
+      "productName": "Bamboo Slicker & Detangling Set",
+      "productImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMoch7PfZJ8wzyGUsJGifb6SuiDIa5DE2WXe0ZQJnSjg&s=10",
+      "productCategory": "Grooming Products",
+      "price": 26,
+      "stockAvailability": 12,
+      "productDescription": "Eco-friendly bamboo handle slicker brush paired with a rounded-tip stainless steel comb."
+    },
+    {
+      "id": "prod-6",
+      "productName": "Sage Woven Collar & Brass Tag",
+      "productImage": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnp2b5GgYc8A5XMqhULQMtD_VQXGPrdWbusmfYOvO4Xw&s=10",
+      "productCategory": "Accessories",
+      "price": 29.5,
+      "stockAvailability": 2,
+      "productDescription": "Soft breathable woven sage collar with brushed gold hardware, matching leash, and heart ID tag."
+    }
+  ],
+  "reorders": [
+    {
+      "id": "ro-1",
+      "ownerId": "owner-1",
+      "productId": "prod-3",
+      "reorderId": "RO-4001",
+      "quantity": 2,
+      "requestDate": "2026-12-01",
+      "requestStatus": "Pending",
+      "notes": "Auto-reorder for monthly bath routine.",
+      "restocked": false
+    },
+    {
+      "id": "ro-2",
+      "ownerId": "owner-3",
+      "productId": "prod-6",
+      "reorderId": "RO-4002",
+      "quantity": 1,
+      "requestDate": "2026-11-30",
+      "requestStatus": "Approved",
+      "notes": "Medium size sage collar restock requested.",
+      "restocked": false
+    },
+    {
+      "id": "ro-3",
+      "ownerId": "owner-2",
+      "productId": "prod-4",
+      "reorderId": "RO-4003",
+      "quantity": 3,
+      "requestDate": "2026-11-26",
+      "requestStatus": "Received",
+      "notes": "Delivered and added to clinic inventory.",
+      "restocked": true
+    }
+  ],
+  "vetRecords": [
+    {
+      "recordId": "VET-5004",
+      "petId": "pet-1796205861136",
+      "doctorName": "Dr. Elena Vance",
+      "appointmentDate": "2026-12-02",
+      "diagnosis": "dtyjjgfd",
+      "prescription": "fresdgyhj",
+      "vaccinationDetails": "rfgufds",
+      "nextVisitDate": "",
+      "id": "vet-1796206043450"
+    },
+    {
+      "id": "vet-1",
+      "petId": "pet-1",
+      "recordId": "VET-5001",
+      "doctorName": "Dr. Elena Vance",
+      "appointmentDate": "2026-11-20",
+      "diagnosis": "Healthy annual exam; mild seasonal paw itchiness.",
+      "prescription": "Omega-3 Fish Oil 1 softgel daily for 30 days",
+      "vaccinationDetails": "Rabies Booster (1-Year) & DHPP — Batch #RB-882",
+      "nextVisitDate": "2027-05-20"
+    },
+    {
+      "id": "vet-2",
+      "petId": "pet-2",
+      "recordId": "VET-5002",
+      "doctorName": "Dr. Marcus Bennett",
+      "appointmentDate": "2026-11-28",
+      "diagnosis": "Routine immunization visit; ideal weight and dental health.",
+      "prescription": "None required; continue hairball control diet",
+      "vaccinationDetails": "FVRCP Annual Booster — Batch #FV-310",
+      "nextVisitDate": "2027-11-28"
+    },
+    {
+      "id": "vet-3",
+      "petId": "pet-4",
+      "recordId": "VET-5003",
+      "doctorName": "Dr. Elena Vance",
+      "appointmentDate": "2026-11-12",
+      "diagnosis": "Minor ear canal irritation (left ear).",
+      "prescription": "Soothing Veterinary Ear Drops — 3 drops twice daily for 7 days",
+      "vaccinationDetails": "Bordetella Oral Vaccine — Batch #BD-419",
+      "nextVisitDate": "2026-12-15"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1796203838553",
+      "orderId": "ORD-9699",
+      "ownerId": "owner-1",
+      "items": [
+        {
+          "productId": "prod-1",
+          "productName": "MeadowHarvest Organic Kibble",
+          "quantity": 1,
+          "price": 38.5
+        }
+      ],
+      "total": 38.5,
+      "date": "2026-12-02"
+    }
+  ]
+}

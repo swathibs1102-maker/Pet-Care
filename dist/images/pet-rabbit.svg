@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#FAF6EE"/>
+  <circle cx="200" cy="210" r="145" fill="#E2F3E7" opacity="0.65"/>
+  <!-- Lop ears -->
+  <ellipse cx="120" cy="204" rx="28" ry="64" transform="rotate(14 120 204)" fill="#D9C5B2"/>
+  <ellipse cx="280" cy="204" rx="28" ry="64" transform="rotate(-14 280 204)" fill="#D9C5B2"/>
+  <!-- Body -->
+  <ellipse cx="200" cy="296" rx="76" ry="58" fill="#EFE4D6"/>
+  <ellipse cx="200" cy="306" rx="44" ry="38" fill="#FAF6EE"/>
+  <!-- Head -->
+  <ellipse cx="200" cy="182" rx="68" ry="58" fill="#F4ECE1"/>
+  <!-- Cheeks -->
+  <circle cx="154" cy="198" r="14" fill="#F8D4D0" opacity="0.6"/>
+  <circle cx="246" cy="198" r="14" fill="#F8D4D0" opacity="0.6"/>
+  <!-- Eyes -->
+  <circle cx="174" cy="176" r="9" fill="#2A2421"/>
+  <circle cx="177" cy="173" r="3" fill="#FFFFFF"/>
+  <circle cx="226" cy="176" r="9" fill="#2A2421"/>
+  <circle cx="229" cy="173" r="3" fill="#FFFFFF"/>
+  <!-- Nose -->
+  <path d="M192 194 Q200 188 208 194 Q200 204 192 194 Z" fill="#E5989B"/>
+  <path d="M200 201 L200 210 M190 211 Q195 217 200 210 Q205 217 210 211" stroke="#6B5B53" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- Little leaf & carrot accent -->
+  <circle cx="200" cy="250" r="10" fill="#68B984"/>
+  <path d="M188 248 Q200 258 212 248" stroke="#439A64" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>
