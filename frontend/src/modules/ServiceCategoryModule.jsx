@@ -43,6 +43,7 @@ export default function ServiceCategoryModule({ onNavigate }) {
   const [deletingCat, setDeletingCat] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
 
   const bookingCountByCat = useMemo(() => {
     const counts = {};
@@ -96,19 +97,22 @@ export default function ServiceCategoryModule({ onNavigate }) {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (submitting || !validate()) return;
     const payload = {
       ...form,
       basePrice: Number(form.basePrice),
     };
-    if (editingCat) {
-      updateServiceCategory(editingCat.id, payload);
-    } else {
-      addServiceCategory(payload);
+    setSubmitting(true);
+    try {
+      const ok = editingCat
+        ? await updateServiceCategory(editingCat.id, payload)
+        : await addServiceCategory(payload);
+      if (ok) setFormOpen(false);
+    } finally {
+      setSubmitting(false);
     }
-    setFormOpen(false);
   };
 
   return (
@@ -311,9 +315,10 @@ export default function ServiceCategoryModule({ onNavigate }) {
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 shadow-sm"
+              disabled={submitting}
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 disabled:opacity-60 shadow-sm"
             >
-              {editingCat ? 'Save Changes' : 'Create Category'}
+              {submitting ? 'Saving...' : editingCat ? 'Save Changes' : 'Create Category'}
             </button>
           </div>
         </form>

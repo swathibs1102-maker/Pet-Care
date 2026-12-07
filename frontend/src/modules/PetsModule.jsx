@@ -52,6 +52,7 @@ export default function PetsModule() {
   const [deletingPet, setDeletingPet] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
 
   const filteredPets = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -129,15 +130,18 @@ export default function PetsModule() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
-    if (editingPet) {
-      updatePet(editingPet.id, form);
-    } else {
-      addPet(form);
+    if (submitting || !validate()) return;
+    setSubmitting(true);
+    try {
+      const ok = editingPet
+        ? await updatePet(editingPet.id, form)
+        : await addPet(form);
+      if (ok) setFormOpen(false);
+    } finally {
+      setSubmitting(false);
     }
-    setFormOpen(false);
   };
 
   return (
@@ -553,9 +557,10 @@ export default function PetsModule() {
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 shadow-sm transition-colors"
+              disabled={submitting}
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 disabled:opacity-60 shadow-sm transition-colors"
             >
-              {editingPet ? 'Save Changes' : 'Create Pet Profile'}
+              {submitting ? 'Saving...' : editingPet ? 'Save Changes' : 'Create Pet Profile'}
             </button>
           </div>
         </form>

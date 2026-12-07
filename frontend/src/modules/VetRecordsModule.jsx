@@ -46,6 +46,7 @@ export default function VetRecordsModule() {
   const [deletingRecord, setDeletingRecord] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -79,7 +80,7 @@ export default function VetRecordsModule() {
   const openEdit = (rec) => {
     setEditingRecord(rec);
     setForm({
-      recordId: rec.recordId || '',
+      recordId: rec.recordId || getNextVetRecordId(),
       petId: rec.petId,
       doctorName: rec.doctorName,
       appointmentDate: rec.appointmentDate,
@@ -103,15 +104,18 @@ export default function VetRecordsModule() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
-    if (editingRecord) {
-      updateVetRecord(editingRecord.id, form);
-    } else {
-      addVetRecord(form);
+    if (submitting || !validate()) return;
+    setSubmitting(true);
+    try {
+      const ok = editingRecord
+        ? await updateVetRecord(editingRecord.id, form)
+        : await addVetRecord(form);
+      if (ok) setFormOpen(false);
+    } finally {
+      setSubmitting(false);
     }
-    setFormOpen(false);
   };
 
   return (
@@ -364,9 +368,10 @@ export default function VetRecordsModule() {
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 shadow-sm"
+              disabled={submitting}
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 disabled:opacity-60 shadow-sm"
             >
-              {editingRecord ? 'Save Changes' : 'Save Vet Record'}
+              {submitting ? 'Saving...' : editingRecord ? 'Save Changes' : 'Save Vet Record'}
             </button>
           </div>
         </form>

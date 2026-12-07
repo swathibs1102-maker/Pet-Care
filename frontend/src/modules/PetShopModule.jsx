@@ -62,6 +62,7 @@ export default function PetShopModule({ onRequestReorder }) {
   const [deletingProduct, setDeletingProduct] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const cartTotal = cart.reduce((sum, item) => {
@@ -146,21 +147,29 @@ export default function PetShopModule({ onRequestReorder }) {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
-    if (editingProduct) {
-      updateProduct(editingProduct.id, form);
-    } else {
-      addProduct(form);
+    if (submitting || !validate()) return;
+    setSubmitting(true);
+    try {
+      const ok = editingProduct
+        ? await updateProduct(editingProduct.id, form)
+        : await addProduct(form);
+      if (ok) setFormOpen(false);
+    } finally {
+      setSubmitting(false);
     }
-    setFormOpen(false);
   };
 
-  const handleCheckout = () => {
-    if (!checkoutOwnerId) return;
-    const ok = checkoutCart(checkoutOwnerId);
-    if (ok) setCartOpen(false);
+  const handleCheckout = async () => {
+    if (submitting || !checkoutOwnerId) return;
+    setSubmitting(true);
+    try {
+      const ok = await checkoutCart(checkoutOwnerId);
+      if (ok) setCartOpen(false);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -503,9 +512,10 @@ export default function PetShopModule({ onRequestReorder }) {
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 shadow-sm"
+              disabled={submitting}
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 disabled:opacity-60 shadow-sm"
             >
-              {editingProduct ? 'Save Changes' : 'Add Product'}
+              {submitting ? 'Saving...' : editingProduct ? 'Save Changes' : 'Add Product'}
             </button>
           </div>
         </form>
@@ -685,10 +695,11 @@ export default function PetShopModule({ onRequestReorder }) {
               </button>
               <button
                 type="button"
+                disabled={submitting || !checkoutOwnerId}
                 onClick={handleCheckout}
-                className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 shadow-sm"
+                className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 disabled:opacity-60 shadow-sm"
               >
-                Complete Purchase
+                {submitting ? 'Processing...' : 'Complete Purchase'}
               </button>
             </div>
           </div>

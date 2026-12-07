@@ -46,6 +46,7 @@ export default function OwnersModule({ onNavigate }) {
   const [deletingOwner, setDeletingOwner] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
 
   const petsByOwner = useMemo(() => {
     const map = {};
@@ -113,15 +114,18 @@ export default function OwnersModule({ onNavigate }) {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
-    if (editingOwner) {
-      updateOwner(editingOwner.id, form);
-    } else {
-      addOwner(form);
+    if (submitting || !validate()) return;
+    setSubmitting(true);
+    try {
+      const ok = editingOwner
+        ? await updateOwner(editingOwner.id, form)
+        : await addOwner(form);
+      if (ok) setFormOpen(false);
+    } finally {
+      setSubmitting(false);
     }
-    setFormOpen(false);
   };
 
   return (
@@ -349,9 +353,10 @@ export default function OwnersModule({ onNavigate }) {
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 shadow-sm transition-colors"
+              disabled={submitting}
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 disabled:opacity-60 shadow-sm transition-colors"
             >
-              {editingOwner ? 'Save Changes' : 'Register Owner'}
+              {submitting ? 'Saving...' : editingOwner ? 'Save Changes' : 'Register Owner'}
             </button>
           </div>
         </form>

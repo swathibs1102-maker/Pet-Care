@@ -50,6 +50,7 @@ export default function ReorderRequestModule() {
   const [deletingReorder, setDeletingReorder] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
 
   // Auto-open pre-filled modal when redirected from Low Stock / Shop
   useEffect(() => {
@@ -124,15 +125,18 @@ export default function ReorderRequestModule() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
-    if (editingReorder) {
-      updateReorder(editingReorder.id, form);
-    } else {
-      addReorder(form);
+    if (submitting || !validate()) return;
+    setSubmitting(true);
+    try {
+      const ok = editingReorder
+        ? await updateReorder(editingReorder.id, form)
+        : await addReorder(form);
+      if (ok) setFormOpen(false);
+    } finally {
+      setSubmitting(false);
     }
-    setFormOpen(false);
   };
 
   return (
@@ -394,9 +398,10 @@ export default function ReorderRequestModule() {
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 shadow-sm"
+              disabled={submitting}
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 disabled:opacity-60 shadow-sm"
             >
-              {editingReorder ? 'Save Changes' : 'Submit Reorder'}
+              {submitting ? 'Saving...' : editingReorder ? 'Save Changes' : 'Submit Reorder'}
             </button>
           </div>
         </form>

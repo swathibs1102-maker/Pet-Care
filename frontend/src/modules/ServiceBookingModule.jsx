@@ -53,6 +53,7 @@ export default function ServiceBookingModule() {
   const [deletingBooking, setDeletingBooking] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
 
   // Dependent dropdown: pets belonging to the currently selected Pet Owner
   const ownerPets = useMemo(
@@ -140,15 +141,18 @@ export default function ServiceBookingModule() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
-    if (editingBooking) {
-      updateBooking(editingBooking.id, form);
-    } else {
-      addBooking(form);
+    if (submitting || !validate()) return;
+    setSubmitting(true);
+    try {
+      const ok = editingBooking
+        ? await updateBooking(editingBooking.id, form)
+        : await addBooking(form);
+      if (ok) setFormOpen(false);
+    } finally {
+      setSubmitting(false);
     }
-    setFormOpen(false);
   };
 
   return (
@@ -458,9 +462,10 @@ export default function ServiceBookingModule() {
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 shadow-sm"
+              disabled={submitting}
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 disabled:opacity-60 shadow-sm"
             >
-              {editingBooking ? 'Save Changes' : 'Confirm Booking'}
+              {submitting ? 'Saving...' : editingBooking ? 'Save Changes' : 'Confirm Booking'}
             </button>
           </div>
         </form>

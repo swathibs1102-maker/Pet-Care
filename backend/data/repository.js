@@ -197,6 +197,22 @@ export async function getBootstrapData() {
 }
 
 // ---------- Owners ----------
+export async function listOwners() {
+  if (getStorageMode() === 'mongodb') {
+    const docs = await Owner.find().sort({ createdAt: -1 });
+    return docs.map((d) => d.toJSON());
+  }
+  return readJsonDb().owners;
+}
+
+export async function getOwnerById(id) {
+  if (getStorageMode() === 'mongodb') {
+    const doc = await Owner.findById(id);
+    return doc ? doc.toJSON() : null;
+  }
+  return readJsonDb().owners.find((o) => o.id === id) || null;
+}
+
 export async function createOwner(payload) {
   if (getStorageMode() === 'mongodb') {
     const doc = await Owner.create(payload);
@@ -224,6 +240,8 @@ export async function updateOwnerById(id, payload) {
 
 export async function deleteOwnerById(id) {
   if (getStorageMode() === 'mongodb') {
+    const existing = await Owner.findById(id);
+    if (!existing) return false;
     const linkedPets = await Pet.find({ ownerId: id }).select('_id');
     const petIds = linkedPets.map((p) => p._id);
     await Promise.all([
@@ -236,6 +254,8 @@ export async function deleteOwnerById(id) {
     return true;
   }
   const db = readJsonDb();
+  const exists = db.owners.some((o) => o.id === id);
+  if (!exists) return false;
   const linkedPetIds = db.pets.filter((p) => p.ownerId === id).map((p) => p.id);
   db.owners = db.owners.filter((o) => o.id !== id);
   db.pets = db.pets.filter((p) => p.ownerId !== id);
@@ -249,6 +269,21 @@ export async function deleteOwnerById(id) {
 }
 
 // ---------- Pets ----------
+export async function listPets() {
+  if (getStorageMode() === 'mongodb') {
+    const docs = await Pet.find().sort({ createdAt: -1 });
+    return docs.map((d) => d.toJSON());
+  }
+  return readJsonDb().pets;
+}
+
+export async function getPetById(id) {
+  if (getStorageMode() === 'mongodb') {
+    const doc = await Pet.findById(id);
+    return doc ? doc.toJSON() : null;
+  }
+  return readJsonDb().pets.find((p) => p.id === id) || null;
+}
 export async function createPet(payload) {
   if (getStorageMode() === 'mongodb') {
     const doc = await Pet.create(payload);
@@ -276,14 +311,17 @@ export async function updatePetById(id, payload) {
 
 export async function deletePetById(id) {
   if (getStorageMode() === 'mongodb') {
+    const deleted = await Pet.findByIdAndDelete(id);
+    if (!deleted) return false;
     await Promise.all([
-      Pet.findByIdAndDelete(id),
       ServiceBooking.deleteMany({ petId: id }),
       VetRecord.deleteMany({ petId: id }),
     ]);
     return true;
   }
   const db = readJsonDb();
+  const exists = db.pets.some((p) => p.id === id);
+  if (!exists) return false;
   db.pets = db.pets.filter((p) => p.id !== id);
   db.bookings = db.bookings.filter((b) => b.petId !== id);
   db.vetRecords = db.vetRecords.filter((v) => v.petId !== id);
@@ -292,6 +330,21 @@ export async function deletePetById(id) {
 }
 
 // ---------- Service Categories ----------
+export async function listServiceCategories() {
+  if (getStorageMode() === 'mongodb') {
+    const docs = await ServiceCategory.find().sort({ createdAt: 1 });
+    return docs.map((d) => d.toJSON());
+  }
+  return readJsonDb().serviceCategories;
+}
+
+export async function getServiceCategoryById(id) {
+  if (getStorageMode() === 'mongodb') {
+    const doc = await ServiceCategory.findById(id);
+    return doc ? doc.toJSON() : null;
+  }
+  return readJsonDb().serviceCategories.find((c) => c.id === id) || null;
+}
 export async function createServiceCategory(payload) {
   if (getStorageMode() === 'mongodb') {
     const doc = await ServiceCategory.create(payload);
@@ -322,16 +375,33 @@ export async function updateServiceCategoryById(id, payload) {
 
 export async function deleteServiceCategoryById(id) {
   if (getStorageMode() === 'mongodb') {
-    await ServiceCategory.findByIdAndDelete(id);
-    return true;
+    const deleted = await ServiceCategory.findByIdAndDelete(id);
+    return Boolean(deleted);
   }
   const db = readJsonDb();
+  const exists = db.serviceCategories.some((c) => c.id === id);
+  if (!exists) return false;
   db.serviceCategories = db.serviceCategories.filter((c) => c.id !== id);
   writeJsonDb(db);
   return true;
 }
 
 // ---------- Service Bookings ----------
+export async function listBookings() {
+  if (getStorageMode() === 'mongodb') {
+    const docs = await ServiceBooking.find().sort({ createdAt: -1 });
+    return docs.map((d) => d.toJSON());
+  }
+  return readJsonDb().bookings;
+}
+
+export async function getBookingById(id) {
+  if (getStorageMode() === 'mongodb') {
+    const doc = await ServiceBooking.findById(id);
+    return doc ? doc.toJSON() : null;
+  }
+  return readJsonDb().bookings.find((b) => b.id === id) || null;
+}
 export async function createBooking(payload) {
   if (getStorageMode() === 'mongodb') {
     const doc = await ServiceBooking.create(payload);
@@ -362,16 +432,41 @@ export async function updateBookingById(id, payload) {
 
 export async function deleteBookingById(id) {
   if (getStorageMode() === 'mongodb') {
-    await ServiceBooking.findByIdAndDelete(id);
-    return true;
+    const deleted = await ServiceBooking.findByIdAndDelete(id);
+    return Boolean(deleted);
   }
   const db = readJsonDb();
+  const exists = db.bookings.some((b) => b.id === id);
+  if (!exists) return false;
   db.bookings = db.bookings.filter((b) => b.id !== id);
   writeJsonDb(db);
   return true;
 }
 
 // ---------- Products & Checkout ----------
+export async function listProducts() {
+  if (getStorageMode() === 'mongodb') {
+    const docs = await Product.find().sort({ createdAt: 1 });
+    return docs.map((d) => d.toJSON());
+  }
+  return readJsonDb().products;
+}
+
+export async function getProductById(id) {
+  if (getStorageMode() === 'mongodb') {
+    const doc = await Product.findById(id);
+    return doc ? doc.toJSON() : null;
+  }
+  return readJsonDb().products.find((p) => p.id === id) || null;
+}
+
+export async function listOrders() {
+  if (getStorageMode() === 'mongodb') {
+    const docs = await Order.find().sort({ createdAt: -1 });
+    return docs.map((d) => d.toJSON());
+  }
+  return readJsonDb().orders || [];
+}
 export async function createProduct(payload) {
   const clean = {
     ...payload,
@@ -412,13 +507,14 @@ export async function updateProductById(id, payload) {
 
 export async function deleteProductById(id) {
   if (getStorageMode() === 'mongodb') {
-    await Promise.all([
-      Product.findByIdAndDelete(id),
-      ReorderRequest.deleteMany({ productId: id }),
-    ]);
+    const deleted = await Product.findByIdAndDelete(id);
+    if (!deleted) return false;
+    await ReorderRequest.deleteMany({ productId: id });
     return true;
   }
   const db = readJsonDb();
+  const exists = db.products.some((p) => p.id === id);
+  if (!exists) return false;
   db.products = db.products.filter((p) => p.id !== id);
   db.reorders = db.reorders.filter((r) => r.productId !== id);
   writeJsonDb(db);
@@ -500,6 +596,22 @@ export async function checkoutOrder({ ownerId, items }) {
 }
 
 // ---------- Reorder Requests ----------
+export async function listReorders() {
+  if (getStorageMode() === 'mongodb') {
+    const docs = await ReorderRequest.find().sort({ createdAt: -1 });
+    return docs.map((d) => d.toJSON());
+  }
+  return readJsonDb().reorders;
+}
+
+export async function getReorderById(id) {
+  if (getStorageMode() === 'mongodb') {
+    const doc = await ReorderRequest.findById(id);
+    return doc ? doc.toJSON() : null;
+  }
+  return readJsonDb().reorders.find((r) => r.id === id) || null;
+}
+
 export async function createReorder(payload) {
   const qty = Number(payload.quantity);
   const shouldRestock = payload.requestStatus === 'Received';
@@ -604,16 +716,33 @@ export async function updateReorderById(id, payload) {
 
 export async function deleteReorderById(id) {
   if (getStorageMode() === 'mongodb') {
-    await ReorderRequest.findByIdAndDelete(id);
-    return true;
+    const deleted = await ReorderRequest.findByIdAndDelete(id);
+    return Boolean(deleted);
   }
   const db = readJsonDb();
+  const exists = db.reorders.some((r) => r.id === id);
+  if (!exists) return false;
   db.reorders = db.reorders.filter((r) => r.id !== id);
   writeJsonDb(db);
   return true;
 }
 
 // ---------- Veterinary Records ----------
+export async function listVetRecords() {
+  if (getStorageMode() === 'mongodb') {
+    const docs = await VetRecord.find().sort({ createdAt: -1 });
+    return docs.map((d) => d.toJSON());
+  }
+  return readJsonDb().vetRecords;
+}
+
+export async function getVetRecordById(id) {
+  if (getStorageMode() === 'mongodb') {
+    const doc = await VetRecord.findById(id);
+    return doc ? doc.toJSON() : null;
+  }
+  return readJsonDb().vetRecords.find((v) => v.id === id) || null;
+}
 export async function createVetRecord(payload) {
   if (getStorageMode() === 'mongodb') {
     const doc = await VetRecord.create(payload);
@@ -644,10 +773,12 @@ export async function updateVetRecordById(id, payload) {
 
 export async function deleteVetRecordById(id) {
   if (getStorageMode() === 'mongodb') {
-    await VetRecord.findByIdAndDelete(id);
-    return true;
+    const deleted = await VetRecord.findByIdAndDelete(id);
+    return Boolean(deleted);
   }
   const db = readJsonDb();
+  const exists = db.vetRecords.some((v) => v.id === id);
+  if (!exists) return false;
   db.vetRecords = db.vetRecords.filter((v) => v.id !== id);
   writeJsonDb(db);
   return true;

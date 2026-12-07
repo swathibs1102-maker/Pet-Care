@@ -132,8 +132,10 @@ export function PetCareProvider({ children }) {
         owners: prev.owners.map((o) => (o.id === id ? updated : o)),
       }));
       showToast('Pet owner details updated');
+      return updated;
     } catch (err) {
       showToast(err.message, 'error');
+      return null;
     }
   };
 
@@ -180,8 +182,10 @@ export function PetCareProvider({ children }) {
         pets: prev.pets.map((p) => (p.id === id ? updated : p)),
       }));
       showToast('Pet profile updated');
+      return updated;
     } catch (err) {
       showToast(err.message, 'error');
+      return null;
     }
   };
 
@@ -225,8 +229,10 @@ export function PetCareProvider({ children }) {
         serviceCategories: prev.serviceCategories.map((c) => (c.id === id ? updated : c)),
       }));
       showToast('Service category updated');
+      return updated;
     } catch (err) {
       showToast(err.message, 'error');
+      return null;
     }
   };
 
@@ -268,8 +274,10 @@ export function PetCareProvider({ children }) {
         bookings: prev.bookings.map((b) => (b.id === id ? updated : b)),
       }));
       showToast('Service booking updated');
+      return updated;
     } catch (err) {
       showToast(err.message, 'error');
+      return null;
     }
   };
 
@@ -307,8 +315,10 @@ export function PetCareProvider({ children }) {
         products: prev.products.map((p) => (p.id === id ? updated : p)),
       }));
       showToast('Product details updated');
+      return updated;
     } catch (err) {
       showToast(err.message, 'error');
+      return null;
     }
   };
 
@@ -436,8 +446,10 @@ export function PetCareProvider({ children }) {
           ? `Reorder marked Received & stock replenished (+${updated.quantity})`
           : 'Reorder request updated'
       );
+      return updated;
     } catch (err) {
       showToast(err.message, 'error');
+      return null;
     }
   };
 
@@ -478,8 +490,10 @@ export function PetCareProvider({ children }) {
         vetRecords: prev.vetRecords.map((v) => (v.id === id ? updated : v)),
       }));
       showToast('Veterinary record updated');
+      return updated;
     } catch (err) {
       showToast(err.message, 'error');
+      return null;
     }
   };
 

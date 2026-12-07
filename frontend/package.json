@@ -1,31 +1,28 @@
 {
-  "name": "pet-care-management-system",
+  "name": "sanchu-petcare-frontend",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n \"API,WEB\" -c \"green,cyan\" \"node server/index.js\" \"vite --port 5173\"",
-    "server": "node server/index.js",
-    "client": "vite --port 5173",
+    "dev": "vite --port 5173",
+    "start": "vite --port 5173",
     "build": "node ./node_modules/vite/bin/vite.js build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2",
     "lucide-react": "^0.468.0",
-    "mongoose": "^8.9.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
-    "concurrently": "^9.1.2",
     "postcss": "^8.4.49",
     "rollup": "npm:@rollup/wasm-node@^4.69.2",
     "tailwindcss": "^3.4.16",
     "vite": "^6.0.0"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node"
   }
 }
